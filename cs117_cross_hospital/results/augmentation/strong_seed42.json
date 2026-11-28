@@ -1,0 +1,75 @@
+{
+  "checkpoint": "/content/vision/cs117_cross_hospital/checkpoints/augmentation/strong/seed_42/best.pt",
+  "checkpoint_epoch": 3,
+  "seed": 42,
+  "augmentation": {
+    "level": "strong",
+    "geometry": {
+      "degrees": 5,
+      "translate": [
+        0.02,
+        0.02
+      ]
+    },
+    "image_size": 224,
+    "description": "baseline + stronger brightness/contrast, noise, blur",
+    "brightness": 0.2,
+    "contrast": 0.2,
+    "p_color": 0.8,
+    "blur_kernel": 5,
+    "blur_sigma": [
+      0.5,
+      1.0
+    ],
+    "p_blur": 0.5,
+    "noise_std": 0.03,
+    "p_noise": 0.5
+  },
+  "scores": {
+    "chexpert_internal_test": {
+      "images": 3000,
+      "per_label": {
+        "cardiomegaly": 0.9430761168609983,
+        "pleural_effusion": 0.9617255979794979,
+        "pneumothorax": 0.7692760942760943
+      },
+      "macro_auroc": 0.89135926970553
+    },
+    "chexpert_official_validation": {
+      "images": 202,
+      "per_label": {
+        "cardiomegaly": 0.8438057040998217,
+        "pleural_effusion": 0.8918704710144927,
+        "pneumothorax": 0.7934065934065935
+      },
+      "macro_auroc": 0.8430275895069693
+    },
+    "nih_test": {
+      "images": 5000,
+      "per_label": {
+        "cardiomegaly": 0.7546387700508062,
+        "pleural_effusion": 0.7589959571209157,
+        "pneumothorax": 0.7772440274873811
+      },
+      "macro_auroc": 0.7636262515530343
+    }
+  },
+  "source_to_nih_macro_auroc_drop": 0.12773301815249571,
+  "adabn": {
+    "images": 1000,
+    "batches": 20,
+    "bn_layers": 121,
+    "scores": {
+      "nih_test": {
+        "images": 5000,
+        "per_label": {
+          "cardiomegaly": 0.7559799535056402,
+          "pleural_effusion": 0.7521688088361737,
+          "pneumothorax": 0.7793969628794538
+        },
+        "macro_auroc": 0.7625152417404225
+      }
+    },
+    "source_to_nih_macro_auroc_drop": 0.12884402796510752
+  }
+}
