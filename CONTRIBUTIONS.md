@@ -1,0 +1,30 @@
+# CS117 team contributions
+
+This file describes the files our team added to its fork of `pytorch/vision`. The original torchvision library and pretrained DenseNet-121 weights are from the upstream project, not our work.
+
+| File added                                   | Why it was added                                                                                                                                           |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cs117_cross_hospital/dataset_loader.py`     | Loads the team's CheXpert and NIH splits, returning images, three labels, and masks for missing or uncertain labels. Adapted from David Ciobanu's handoff. |
+| `cs117_cross_hospital/prepare_data.py`       | Extracts the prepared split CSVs and, when requested, NIH images from the Drive export ZIPs into a local, ignored data directory.                          |
+| `cs117_cross_hospital/train.py`              | Trains the CheXpert-only DenseNet-121 baseline and chooses a checkpoint using internal validation data.                                                    |
+| `cs117_cross_hospital/evaluate.py`           | Computes per-label and macro-AUROC on held-out CheXpert and NIH splits without fitting the model.                                                          |
+| `cs117_cross_hospital/requirements.txt`      | Lists the Python packages needed to run the baseline.                                                                                                      |
+| `cs117_cross_hospital/README.md`             | Documents data placement, exact commands, evaluation boundaries, and current project scope.                                                                |
+| `cs117_cross_hospital/.gitignore`            | Prevents local images, split copies, checkpoints, logs, and virtual environments from being committed.                                                     |
+| `cs117_cross_hospital/results/baseline.json` | Records the measured CheXpert and NIH baseline AUROCs and the source-to-target drop.                                                                       |
+| `CONTRIBUTION.md`                            | Separates team-written files from upstream torchvision code, as the course requires.                                                                       |
+
+## Noah Takashima
+
+- Implemented the augmentation-strength comparison and AdaBN test-time adaptation in `cs117_cross_hospital/augmentations.py` (`baseline`, `mild`, `strong` with grayscale-preserving noise), `cs117_cross_hospital/adabn.py` (recomputing BatchNorm running statistics on 1,000 unlabeled NIH images with frozen weights), `cs117_cross_hospital/audit_augmentations.py`, and `cs117_cross_hospital/run_experiments.py`
+- Extended `cs117_cross_hospital/train.py` (`--aug-level`, `--device`, `--no-pretrained`) and `cs117_cross_hospital/evaluate.py` (`--adabn off/on/both`), and added 56 automated tests in `cs117_cross_hospital/tests/` and `cs117_cross_hospital/pytest.ini`
+- Audited augmentation intensity saturation on 200 real CheXpert images (tuning `strong` to brightness/contrast $\pm 0.20$, blur kernel $5$, noise $\sigma = 0.03$) and executed the 3 strengths $\times$ 3 seeds (`42, 43, 44`) training runs and `AdaBN OFF/ON` evaluations
+- Wrote `README.md` Section 4 (setup, experiment commands, checkpoint links, and quick-run instructions)
+- Presentation: Slide 3 (implementation pipeline, augmentation strengths, and AdaBN workflow)
+
+## Connie Yang
+
+- Aggregated multi-seed macro-AUROC (`mean ± std`) and patient-level bootstrap 95% confidence intervals across all 18 evaluation conditions (`baseline`, `mild`, `strong` $\times$ seeds `42, 43, 44` $\times$ `AdaBN OFF/ON`), confirming strong augmentation improved NIH macro-AUROC to `0.764 ± 0.001` while AdaBN changed scores by `< 0.005`
+- Conducted qualitative error and calibration analysis on NIH test predictions, identifying high-confidence portable AP false positives (effusion `0.99 -> 1.00`) and false negatives caused by `224×224` downsampling blurring thin pneumothorax pleural lines (`0.02 -> 0.05`)
+- Committed final summary metrics and failure-case visualizations to `results/` and wrote `README.md` Section 5 (Results traceability table linking every reported number and figure to its command and output file)
+- Presentation: Slides 4–5 (multi-seed quantitative comparison, error analysis, and next steps) and final video outcome segment

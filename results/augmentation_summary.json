@@ -1,0 +1,248 @@
+{
+  "baseline/adabn_off": {
+    "level": "baseline",
+    "adabn": "off",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "chexpert_internal_test_macro": {
+      "mean": 0.8939539492270384,
+      "std": 0.0026488033293610327,
+      "n": 3
+    },
+    "nih_test_macro": {
+      "mean": 0.7534426942014852,
+      "std": 0.013255805769422068,
+      "n": 3
+    },
+    "nih_test_per_label": {
+      "cardiomegaly": {
+        "mean": 0.7572019206533779,
+        "std": 0.015501080949302946,
+        "n": 3
+      },
+      "pleural_effusion": {
+        "mean": 0.7567985405321987,
+        "std": 0.011310334938221582,
+        "n": 3
+      },
+      "pneumothorax": {
+        "mean": 0.7463276214188791,
+        "std": 0.02053380546222943,
+        "n": 3
+      }
+    },
+    "source_to_nih_drop": {
+      "mean": 0.14051125502555317,
+      "std": 0.015335035296330842,
+      "n": 3
+    }
+  },
+  "baseline/adabn_on": {
+    "level": "baseline",
+    "adabn": "on",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "chexpert_internal_test_macro": {
+      "mean": 0.8939539492270384,
+      "std": 0.0026488033293610327,
+      "n": 3
+    },
+    "nih_test_macro": {
+      "mean": 0.7499067360821411,
+      "std": 0.01831093941054347,
+      "n": 3
+    },
+    "nih_test_per_label": {
+      "cardiomegaly": {
+        "mean": 0.7425650931627027,
+        "std": 0.028491640071814924,
+        "n": 3
+      },
+      "pleural_effusion": {
+        "mean": 0.7495756954133461,
+        "std": 0.011678370072010592,
+        "n": 3
+      },
+      "pneumothorax": {
+        "mean": 0.7575794196703743,
+        "std": 0.01949476492830165,
+        "n": 3
+      }
+    },
+    "source_to_nih_drop": {
+      "mean": 0.1440472131448974,
+      "std": 0.01968109114718161,
+      "n": 3
+    }
+  },
+  "mild/adabn_off": {
+    "level": "mild",
+    "adabn": "off",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "chexpert_internal_test_macro": {
+      "mean": 0.8921119669239101,
+      "std": 0.004025990736128306,
+      "n": 3
+    },
+    "nih_test_macro": {
+      "mean": 0.7531775518101279,
+      "std": 0.0041089020918613,
+      "n": 3
+    },
+    "nih_test_per_label": {
+      "cardiomegaly": {
+        "mean": 0.7467149704516028,
+        "std": 0.009078315946912257,
+        "n": 3
+      },
+      "pleural_effusion": {
+        "mean": 0.769317188062641,
+        "std": 0.005455976851643041,
+        "n": 3
+      },
+      "pneumothorax": {
+        "mean": 0.74350049691614,
+        "std": 0.01814959430873547,
+        "n": 3
+      }
+    },
+    "source_to_nih_drop": {
+      "mean": 0.13893441511378224,
+      "std": 0.004064692632660192,
+      "n": 3
+    }
+  },
+  "mild/adabn_on": {
+    "level": "mild",
+    "adabn": "on",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "chexpert_internal_test_macro": {
+      "mean": 0.8921119669239101,
+      "std": 0.004025990736128306,
+      "n": 3
+    },
+    "nih_test_macro": {
+      "mean": 0.7552932531547363,
+      "std": 0.008961946709991026,
+      "n": 3
+    },
+    "nih_test_per_label": {
+      "cardiomegaly": {
+        "mean": 0.7449335338829991,
+        "std": 0.012104487851061139,
+        "n": 3
+      },
+      "pleural_effusion": {
+        "mean": 0.7590515541445897,
+        "std": 0.0034187395543873195,
+        "n": 3
+      },
+      "pneumothorax": {
+        "mean": 0.76189467143662,
+        "std": 0.018217574278635133,
+        "n": 3
+      }
+    },
+    "source_to_nih_drop": {
+      "mean": 0.13681871376917396,
+      "std": 0.009277773819716848,
+      "n": 3
+    }
+  },
+  "strong/adabn_off": {
+    "level": "strong",
+    "adabn": "off",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "chexpert_internal_test_macro": {
+      "mean": 0.8920693464230256,
+      "std": 0.0016239969072285286,
+      "n": 3
+    },
+    "nih_test_macro": {
+      "mean": 0.7601998534284453,
+      "std": 0.0051267297931225685,
+      "n": 3
+    },
+    "nih_test_per_label": {
+      "cardiomegaly": {
+        "mean": 0.7632135693574149,
+        "std": 0.010906653601146616,
+        "n": 3
+      },
+      "pleural_effusion": {
+        "mean": 0.7571672043524377,
+        "std": 0.006591071714637288,
+        "n": 3
+      },
+      "pneumothorax": {
+        "mean": 0.7602187865754835,
+        "std": 0.018366800685261985,
+        "n": 3
+      }
+    },
+    "source_to_nih_drop": {
+      "mean": 0.13186949299458028,
+      "std": 0.006718478759588752,
+      "n": 3
+    }
+  },
+  "strong/adabn_on": {
+    "level": "strong",
+    "adabn": "on",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "chexpert_internal_test_macro": {
+      "mean": 0.8920693464230256,
+      "std": 0.0016239969072285286,
+      "n": 3
+    },
+    "nih_test_macro": {
+      "mean": 0.7635678035272212,
+      "std": 0.0010045679789264966,
+      "n": 3
+    },
+    "nih_test_per_label": {
+      "cardiomegaly": {
+        "mean": 0.7662705296381119,
+        "std": 0.008974773235902013,
+        "n": 3
+      },
+      "pleural_effusion": {
+        "mean": 0.7546505969834305,
+        "std": 0.01100285903707873,
+        "n": 3
+      },
+      "pneumothorax": {
+        "mean": 0.7697822839601209,
+        "std": 0.015537421465186408,
+        "n": 3
+      }
+    },
+    "source_to_nih_drop": {
+      "mean": 0.12850154289580448,
+      "std": 0.0019479667660177219,
+      "n": 3
+    }
+  }
+}
