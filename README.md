@@ -8,13 +8,13 @@ Our project investigates how well a DenseNet-121 model trained on CheXpert gener
 
 | Path | What it does |
 | --- | --- |
-| `cs117_cross_hospital/dataset_loader.py`                    | Loads chest X-ray images, labels, and masks for uncertain or missing labels. |
-| `cs117_cross_hospital/prepare_data.py`                      | Extracts prepared split CSVs and NIH images from the downloaded dataset ZIPs. |
-| `cs117_cross_hospital/create_augmentation_summary_table.py` | Aggregates per-seed JSONs (`results/runs/*.json`) and `results/augmentation_summary.json` into the Table 1 multi-seed AUROC summary (`results/runs/figs/table1.md`) |
-| `cs117_cross_hospital/analyze_results.py`                   | Computes patient-level bootstrap 95% CIs and renders the 3-case qualitative error X-ray panel (`results/runs/figs/errors.png`)                                      |
-| `cs117_cross_hospital/tests/`                               | Automated unit and end-to-end tests covering augmentations, AdaBN, and pipeline scripts                                                                             |
-| `data/sample/`                                              | Sample X-rays (including the 3 failure-case NIH radiographs) and split CSVs for local smoke testing                                                                 |
-| `results/`                                                  | Saved per-seed evaluation JSONs (`runs/*.json`), `augmentation_summary.json`, `runs/figs/table1.md`, and `runs/figs/errors.png`                                     |
+| `cs117_cross_hospital/dataset_loader.py` | Loads chest X-ray images, labels, and masks for uncertain or missing labels. |
+| `cs117_cross_hospital/prepare_data.py` | Extracts prepared split CSVs and NIH images from the downloaded dataset ZIPs. |
+| `cs117_cross_hospital/create_augmentation_summary_table.py` | Aggregates per-seed JSONs (`results/runs/*.json`) and `results/augmentation_summary.json` into the Table 1 multi-seed AUROC summary (`results/runs/figs/table1.md`). |
+| `cs117_cross_hospital/analyze_results.py` | Computes patient-level bootstrap 95% CIs and renders the three-case qualitative error X-ray panel (`results/runs/figs/errors.png`). |
+| `cs117_cross_hospital/tests/` | Automated unit and end-to-end tests covering augmentations, AdaBN, and pipeline scripts. |
+| `data/sample/` | Sample X-rays, including the three failure-case NIH radiographs, and split CSVs for local smoke testing. |
+| `results/` | Saved per-seed evaluation JSONs (`runs/*.json`), `augmentation_summary.json`, `runs/figs/table1.md`, and `runs/figs/errors.png`. |
 
 ## 3. Borrowed code, models, and data
 
@@ -59,16 +59,30 @@ The CheXpert images are loaded directly from the ZIP archive, so extraction is n
 
 ### Borrowed code and pretrained models
 
-_TODO — Pavana to add TorchVision/pretrained model attribution and AI tool usage._
+We started from the official [PyTorch Vision repository](https://github.com/pytorch/vision). It provided the DenseNet-121 model and its ImageNet pretrained weights (`DenseNet121_Weights.IMAGENET1K_V1`). We changed the model's final layer to predict our three findings and added the code to prepare the data, train and evaluate the model, run the augmentation and AdaBN experiments, and analyze the results.
 
+### AI assistance
 
-### Borrowed code and pretrained models
-
-_TODO — Pavana to add TorchVision/pretrained model attribution and AI tool usage._
+We used AI tools to help draft and revise parts of the data preparation, loading, training, and evaluation code, as well as documentation. Our team prepared the datasets, ran the experiments, and checked the reported numbers against the saved results. The model architecture and pre-trained weights came from torchvision.
 
 ## 4. Setup and experiments
 
-_(TODO — Pavana to add baseline demo command and Noah to add fresh-clone setup, checkpoint Drive links/sizes, quick-run mode, and full experiment commands)_
+Run these commands from the fork's root after preparing the data with `cs117_cross_hospital/README.md`. Replace the ZIP path with the location of your local CheXpert ZIP.
+
+```bash
+python cs117_cross_hospital/train.py \
+  --chexpert-zip /path/to/CheXpert-v1.0-small-001.zip \
+  --epochs 5 --batch-size 16 --seed 42
+
+python cs117_cross_hospital/evaluate.py \
+  --chexpert-zip /path/to/CheXpert-v1.0-small-001.zip \
+  --checkpoint cs117_cross_hospital/checkpoints/best.pt \
+  --include-nih
+```
+
+The evaluation saves the single-seed result to `cs117_cross_hospital/results/baseline.json`. The 0.894 CheXpert and 0.753 NIH scores reported here are **averages over three seeds** from `results/augmentation_summary.json`.
+
+_TODO — Noah: add fresh-clone setup, checkpoint Drive links and sizes, quick-run mode, and full experiment commands._
 
 ---
 
@@ -76,9 +90,9 @@ _(TODO — Pavana to add baseline demo command and Noah to add fresh-clone setup
 
 Please note that the submitted slides do not have labeled figure / table numbers, so we have added those values [in these slides](https://docs.google.com/presentation/d/1zllSTaMUSUCGuuiVHETKQTDyvh4Y_mf4/edit?slide=id.p3#slide=id.p3). The content is the same as the submitted slides. The [video slides](https://docs.google.com/presentation/d/1zllSTaMUSUCGuuiVHETKQTDyvh4Y_mf4/edit?slide=id.p3#slide=id.p3) have the same but less figures compared to the [presentation slides](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p1#slide=id.p1).
 
-| Result                                                                                                                                                                                                                                                                          | Produced by                                                                                                               | Saved output                                                                              |
-| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------- |
-| [Presentation Slide 2 Figure 1](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p2#slide=id.p2) + [Presentation Slide 3 Figure 4](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p3#slide=id.p3) | TODO: Pavana                                                                                                              | TODO: Pavana                                                                              |
-| [Presentation Slide 3 Figure 2 & 3](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p3#slide=id.p3) — Representative CheXpert & NIH sample X-ray images                                                                                  | TODO: Pavana                                                                                                              | TODO: Pavana                                                                              |
-| [Presentation Slide 5 Table 1](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p5#slide=id.p5) (Multi-seed AUROC across Baseline, Mild, Strong × AdaBN OFF/ON)                                                                           | `python cs117_cross_hospital/run_experiments.py`, then `python cs117_cross_hospital/create_augmentation_summary_table.py` | `results/augmentation_summary.json`, `results/runs/*.json`, `results/runs/figs/table1.md` |
-| [Presentation Slide 6 Figure 5](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p6#slide=id.p6) — Error X-ray panel                                                                                                                      | `python cs117_cross_hospital/analyze_results.py`                                                                          | `results/runs/figs/errors.png`                                                            |
+| Result | Produced by | Saved output / source |
+| --- | --- | --- |
+| [Presentation Slide 2 Figure 1](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p2#slide=id.p2) and [Presentation Slide 3 Figure 4](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p3#slide=id.p3): three-seed baseline CheXpert and NIH macro-AUROC and the drop | `python cs117_cross_hospital/run_experiments.py` produced the per-seed evaluations and their summary; the values were placed in the slides. | `results/augmentation_summary.json`, entry `baseline/adabn_off` (CheXpert 0.894, NIH 0.753, drop 0.141); underlying per-seed files in `results/runs/`. |
+| [Presentation Slide 3 Figures 2 and 3](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p3#slide=id.p3): representative CheXpert and NIH X-rays | Copied unchanged from the team's dataset ZIPs; they are input examples, not model predictions. | CheXpert: `train/patient14164/study1/view1_frontal.jpg` in `CheXpert-v1.0-small-001.zip` (training split). NIH: `nih_images/adaptation/00027231_000.png` in the Google Drive ZIP ending `-006.zip` (adaptation split). The source images are not stored in this repository. |
+| [Presentation Slide 5 Table 1](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p5#slide=id.p5): multi-seed AUROC across baseline, mild, and strong augmentation with AdaBN off/on | `python cs117_cross_hospital/run_experiments.py`, then `python cs117_cross_hospital/create_augmentation_summary_table.py` | `results/augmentation_summary.json`, `results/runs/*.json`, `results/runs/figs/table1.md` |
+| [Presentation Slide 6 Figure 5](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p6#slide=id.p6): error X-ray panel | `python cs117_cross_hospital/analyze_results.py` | `results/runs/figs/errors.png` |
