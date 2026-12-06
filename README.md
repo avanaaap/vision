@@ -1,113 +1,43 @@
-# torchvision
+# Cross-Hospital Chest X-Ray Generalization with Augmentation + AdaBN
 
-[![total torchvision downloads](https://pepy.tech/badge/torchvision)](https://pepy.tech/project/torchvision)
-[![documentation](https://img.shields.io/badge/dynamic/json.svg?label=docs&url=https%3A%2F%2Fpypi.org%2Fpypi%2Ftorchvision%2Fjson&query=%24.info.version&colorB=brightgreen&prefix=v)](https://pytorch.org/vision/stable/index.html)
+## 1. Summary
 
-The torchvision package consists of popular datasets, model architectures, and common image transformations for computer
-vision.
+_(TODO — David to add 2–3 sentence project summary)_
 
-## Installation
+---
 
-Please refer to the [official
-instructions](https://pytorch.org/get-started/locally/) to install the stable
-versions of `torch` and `torchvision` on your system.
+## 2. Code map
 
-To build source, refer to our [contributing
-page](https://github.com/pytorch/vision/blob/main/CONTRIBUTING.md#development-installation).
+_(TODO — Connie, David, Pavana, and Noah to add their script descriptions below)_
 
-The following is the corresponding `torchvision` versions and supported Python
-versions.
+| Path                                      | What it does                                                                                                                                                                     |
+| :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                                           |
+| `cs117_cross_hospital/analyze_results.py` | Aggregates multi-seed macro-AUROC (`mean ± std`), computes patient-level bootstrap 95% CIs, and generates summary tables/failure panels _(update filename to match your commit)_ |
+| `cs117_cross_hospital/tests/`             | Automated unit and end-to-end tests covering augmentations, AdaBN, and pipeline scripts                                                                                          |
+| `data/sample/`                            | Small sample subset of X-rays and split CSVs for local smoke testing                                                                                                             |
+| `results/`                                | Saved evaluation JSONs/CSVs, multi-seed AUROC summaries, and `figs/slide5_failure_panel.png`                                                                                     |
+|                                           |
 
-| `torch`            | `torchvision`      | Python              |
-| ------------------ | ------------------ | ------------------- |
-| `main` / `nightly` | `main` / `nightly` | `>=3.11`, `<=3.14`  |
-| `2.13`             | `0.28`             | `>=3.10`, `<=3.14`  |
-| `2.12`             | `0.27`             | `>=3.10`, `<=3.14`  |
-| `2.11`             | `0.26`             | `>=3.10`, `<=3.14`  |
-| `2.10`             | `0.25`             | `>=3.10`, `<=3.14`  |
+## 3. Borrowed code, models, and data
 
+_(TODO — David to add dataset links/sizes and Pavana to add TorchVision/pretrained model attribution and AI tool usage)_
 
-<details>
-    <summary>older versions</summary>
+---
 
-| `torch` | `torchvision`     | Python                    |
-|---------|-------------------|---------------------------|
-| `2.9`              | `0.24`             | `>=3.10`, `<=3.14`  |
-| `2.8`              | `0.23`             | `>=3.9`, `<=3.13`   |
-| `2.7`              | `0.22`             | `>=3.9`, `<=3.13`   |
-| `2.6`              | `0.21`             | `>=3.9`, `<=3.12`   |
-| `2.5`              | `0.20`             | `>=3.9`, `<=3.12`   |
-| `2.4`              | `0.19`             | `>=3.8`, `<=3.12`   |
-| `2.3`              | `0.18`             | `>=3.8`, `<=3.12`   |
-| `2.2`              | `0.17`             | `>=3.8`, `<=3.11`   |
-| `2.1`              | `0.16`             | `>=3.8`, `<=3.11`   |
-| `2.0`              | `0.15`             | `>=3.8`, `<=3.11`   |
-| `1.13`  | `0.14`            | `>=3.7.2`, `<=3.10`       |
-| `1.12`  | `0.13`            | `>=3.7`, `<=3.10`         |
-| `1.11`  | `0.12`            | `>=3.7`, `<=3.10`         |
-| `1.10`  | `0.11`            | `>=3.6`, `<=3.9`          |
-| `1.9`   | `0.10`            | `>=3.6`, `<=3.9`          |
-| `1.8`   | `0.9`             | `>=3.6`, `<=3.9`          |
-| `1.7`   | `0.8`             | `>=3.6`, `<=3.9`          |
-| `1.6`   | `0.7`             | `>=3.6`, `<=3.8`          |
-| `1.5`   | `0.6`             | `>=3.5`, `<=3.8`          |
-| `1.4`   | `0.5`             | `==2.7`, `>=3.5`, `<=3.8` |
-| `1.3`   | `0.4.2` / `0.4.3` | `==2.7`, `>=3.5`, `<=3.7` |
-| `1.2`   | `0.4.1`           | `==2.7`, `>=3.5`, `<=3.7` |
-| `1.1`   | `0.3`             | `==2.7`, `>=3.5`, `<=3.7` |
-| `<=1.0` | `0.2`             | `==2.7`, `>=3.5`, `<=3.7` |
+## 4. Setup and experiments
 
-</details>
+_(TODO — Pavana to add baseline demo command and Noah to add fresh-clone setup, checkpoint Drive links/sizes, quick-run mode, and full experiment commands)_
 
-## Image Backends
+---
 
-Torchvision currently supports the following image backends:
+## 5. Results
 
-- torch tensors
-- PIL images:
-    - [Pillow](https://python-pillow.org/)
-    - [Pillow-SIMD](https://github.com/uploadcare/pillow-simd) - a **much faster** drop-in replacement for Pillow with SIMD.
+Please note that the submitted slides do not have labeled figure / table numbers, so we have added those values [in these slides](https://docs.google.com/presentation/d/1zllSTaMUSUCGuuiVHETKQTDyvh4Y_mf4/edit?slide=id.p3#slide=id.p3). The content is the same as the submitted slides. The [video slides](https://docs.google.com/presentation/d/1zllSTaMUSUCGuuiVHETKQTDyvh4Y_mf4/edit?slide=id.p3#slide=id.p3) have the same but less figures compared to the [presentation slides](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p1#slide=id.p1).
 
-Read more in in our [docs](https://pytorch.org/vision/stable/transforms.html).
-
-## Documentation
-
-You can find the API documentation on the pytorch website: <https://pytorch.org/vision/stable/index.html>
-
-## Contributing
-
-See the [CONTRIBUTING](CONTRIBUTING.md) file for how to help out.
-
-## Disclaimer on Datasets
-
-This is a utility library that downloads and prepares public datasets. We do not host or distribute these datasets,
-vouch for their quality or fairness, or claim that you have license to use the dataset. It is your responsibility to
-determine whether you have permission to use the dataset under the dataset's license.
-
-If you're a dataset owner and wish to update any part of it (description, citation, etc.), or do not want your dataset
-to be included in this library, please get in touch through a GitHub issue. Thanks for your contribution to the ML
-community!
-
-## Pre-trained Model License
-
-The pre-trained models provided in this library may have their own licenses or terms and conditions derived from the
-dataset used for training. It is your responsibility to determine whether you have permission to use the models for your
-use case.
-
-More specifically, SWAG models are released under the CC-BY-NC 4.0 license. See
-[SWAG LICENSE](https://github.com/facebookresearch/SWAG/blob/main/LICENSE) for additional details.
-
-## Citing TorchVision
-
-If you find TorchVision useful in your work, please consider citing the following BibTeX entry:
-
-```bibtex
-@software{torchvision2016,
-    title        = {TorchVision: PyTorch's Computer Vision library},
-    author       = {TorchVision maintainers and contributors},
-    year         = 2016,
-    journal      = {GitHub repository},
-    publisher    = {GitHub},
-    howpublished = {\url{https://github.com/pytorch/vision}}
-}
-```
+| Result                                                                                                                                                                                                                                                                          | Produced by                                                    | Saved output                                               |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------- | :--------------------------------------------------------- |
+| [Presentation Slide 2 Figure 1](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p2#slide=id.p2) + [Presentation Slide 3 Figure 4](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p3#slide=id.p3) | TODO: Pavana                                                   | TODO: Pavana                                               |
+| [Presentation Slide 3 Figure 2 & 3](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p3#slide=id.p3) — Representative CheXpert & NIH sample X-ray images                                                                                  | TODO: Pavana                                                   | TODO: Pavana                                               |
+| [Presentation Slide 5 Table 1](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p5#slide=id.p5) (Multi-seed AUROC across Baseline, Mild, Strong × AdaBN OFF/ON)                                                                           | `python cs117_cross_hospital/run_experiments.py`, TODO: Connie | `results/augmentation_summary.json`, `results/runs/*.json` |
+| [Presentation Slide 6 Figure 5](https://docs.google.com/presentation/d/1mVNrz1qjKRYCqcXBqeDDJ_F1TRptJKic/edit?slide=id.p6#slide=id.p6) — Error X-ray panel                                                                                                                      | TODO: Connie                                                   | TODO: Connie                                               |
