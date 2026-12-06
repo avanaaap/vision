@@ -18,8 +18,8 @@ This file describes the files our team added to its fork of `pytorch/vision`. Th
 
 - Implemented the augmentation-strength comparison and AdaBN test-time adaptation in `cs117_cross_hospital/augmentations.py` (`baseline`, `mild`, `strong` with grayscale-preserving noise), `cs117_cross_hospital/adabn.py` (recomputing BatchNorm running statistics on 1,000 unlabeled NIH images with frozen weights), `cs117_cross_hospital/audit_augmentations.py`, and `cs117_cross_hospital/run_experiments.py`
 - Extended `cs117_cross_hospital/train.py` (`--aug-level`, `--device`, `--no-pretrained`) and `cs117_cross_hospital/evaluate.py` (`--adabn off/on/both`), and added 56 automated tests in `cs117_cross_hospital/tests/` and `cs117_cross_hospital/pytest.ini`
-- Audited augmentation intensity saturation on 200 real CheXpert images (tuning `strong` to brightness/contrast $\pm 0.20$, blur kernel $5$, noise $\sigma = 0.03$) and executed the 3 strengths $\times$ 3 seeds (`42, 43, 44`) training runs and `AdaBN OFF/ON` evaluations
-- Wrote `README.md` Section 4 (setup, experiment commands, checkpoint links, and quick-run instructions)
+- Audited augmentation intensity saturation on 200 real CheXpert images (tuning `strong` to brightness/contrast $\pm 0.20$, blur kernel $5$, noise $\sigma = 0.03$)
+- Wrote `README.md` Sections 4.1–4.3: 4.1 fresh-clone setup and data preparation, 4.2 trained checkpoint downloads, and 4.3 quick-run mode (synthetic-data tests, scoring one checkpoint with AdaBN OFF/ON, and a dry run that prints the experiment commands)
 - Presentation: Slide 3 (implementation pipeline, augmentation strengths, and AdaBN workflow)
 
 ## Connie Yang
