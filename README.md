@@ -8,16 +8,14 @@ _(TODO — David to add 2–3 sentence project summary)_
 
 ## 2. Code map
 
-_(TODO — Connie, David, Pavana, and Noah to add their script descriptions below)_
-
-| Path                                      | What it does                                                                                                                                                                     |
-| :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                                           |
-| `cs117_cross_hospital/analyze_results.py` | Aggregates multi-seed macro-AUROC (`mean ± std`), computes patient-level bootstrap 95% CIs, and generates summary tables/failure panels _(update filename to match your commit)_ |
-| `cs117_cross_hospital/tests/`             | Automated unit and end-to-end tests covering augmentations, AdaBN, and pipeline scripts                                                                                          |
-| `data/sample/`                            | Small sample subset of X-rays and split CSVs for local smoke testing                                                                                                             |
-| `results/`                                | Saved evaluation JSONs/CSVs, multi-seed AUROC summaries, and `figs/slide5_failure_panel.png`                                                                                     |
-|                                           |
+| Path                                                        | What it does                                                                                                                                                        |
+| :---------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|                                                             |
+| `cs117_cross_hospital/create_augmentation_summary_table.py` | Aggregates per-seed JSONs (`results/runs/*.json`) and `results/augmentation_summary.json` into the Table 1 multi-seed AUROC summary (`results/runs/figs/table1.md`) |
+| `cs117_cross_hospital/analyze_results.py`                   | Computes patient-level bootstrap 95% CIs and renders the 3-case qualitative error X-ray panel (`results/runs/figs/errors.png`)                                      |
+| `cs117_cross_hospital/tests/`                               | Automated unit and end-to-end tests covering augmentations, AdaBN, and pipeline scripts                                                                             |
+| `data/sample/`                                              | Sample X-rays (including the 3 failure-case NIH radiographs) and split CSVs for local smoke testing                                                                 |
+| `results/`                                                  | Saved per-seed evaluation JSONs (`runs/*.json`), `augmentation_summary.json`, `runs/figs/table1.md`, and `runs/figs/errors.png`                                     |
 
 ## 3. Borrowed code, models, and data
 

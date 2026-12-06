@@ -24,7 +24,7 @@ This file describes the files our team added to its fork of `pytorch/vision`. Th
 
 ## Connie Yang
 
-- Aggregated multi-seed macro-AUROC (`mean ± std`) and patient-level bootstrap 95% confidence intervals across all 18 evaluation conditions (`baseline`, `mild`, `strong` $\times$ seeds `42, 43, 44` $\times$ `AdaBN OFF/ON`), confirming strong augmentation improved NIH macro-AUROC to `0.764 ± 0.001` while AdaBN changed scores by `< 0.005`
-- Conducted qualitative error and calibration analysis on NIH test predictions, identifying high-confidence portable AP false positives (effusion `0.99 -> 1.00`) and false negatives caused by `224×224` downsampling blurring thin pneumothorax pleural lines (`0.02 -> 0.05`)
-- Committed final summary metrics and failure-case visualizations to `results/` and wrote `README.md` Section 5 (Results traceability table linking every reported number and figure to its command and output file)
-- Presentation: Slides 4–5 (multi-seed quantitative comparison, error analysis, and next steps) and final video outcome segment
+- Aggregated multi-seed macro-AUROC (`mean ± std`) and patient-level bootstrap 95% confidence intervals across all 18 evaluation conditions (`baseline`, `mild`, `strong` $\times$ seeds `42, 43, 44` $\times$ `AdaBN OFF/ON`) via `create_augmentation_summary_table.py`, confirming strong augmentation improved NIH macro-AUROC to `0.764 ± 0.001` while AdaBN changed scores by less than `0.005`
+- Conducted qualitative error and calibration analysis on NIH test predictions via `analyze_results.py`, identifying high-confidence portable AP false positives (pleural effusion `0.99 -> 1.00`) and false negatives caused by `224×224` downsampling blurring thin pneumothorax pleural lines (`0.02 -> 0.05`)
+- Committed final summary metrics and failure-case visualizations (`results/runs/figs/table1.md`, `results/runs/figs/errors.png`, `data/sample/`) and authored `README.md` Section 5 (Results traceability table linking every slide figure and table to its exact command and saved output)
+- Presentation & Video: Slides 5–6 (multi-seed quantitative comparison, qualitative error analysis, and clinical next steps) and final teaser video outcome segment
