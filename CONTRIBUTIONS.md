@@ -28,3 +28,13 @@ This file describes the files our team added to its fork of `pytorch/vision`. Th
 - Conducted qualitative error and calibration analysis on NIH test predictions via `analyze_results.py`, identifying high-confidence portable AP false positives (pleural effusion `0.99 -> 1.00`) and false negatives caused by `224×224` downsampling blurring thin pneumothorax pleural lines (`0.02 -> 0.05`)
 - Committed final summary metrics and failure-case visualizations (`results/runs/figs/table1.md`, `results/runs/figs/errors.png`, `data/sample/`) and authored `README.md` Section 5 (Results traceability table linking every slide figure and table to its exact command and saved output)
 - Presentation & Video: Slides 5–6 (multi-seed quantitative comparison, qualitative error analysis, and clinical next steps) and final teaser video outcome segment
+
+## David Ciobanu
+
+- Collected and prepared the CheXpert and NIH ChestX-ray14 datasets, focusing on cardiomegaly, pleural effusion, and pneumothorax.
+- Prepared patient-disjoint training, validation, adaptation, and test splits and standardized labels across both datasets, including handling uncertain and missing CheXpert labels.
+- Developed the original dataset loader and provided the data handoff used to adapt `cs117_cross_hospital/dataset_loader.py`.
+- Organized the datasets and prepared split CSV files in the shared Google Drive folder for team access.
+- Wrote `README.md` Section 1 (project summary), contributed to Section 2 (code map), and documented the datasets, splits, download links, and file sizes in Section 3.
+- Created the implementation pipeline diagram for the project presentation.
+- Presentation & Video: Presented the project motivation, problem statement, datasets, baseline performance, and proposed methods.
