@@ -82,7 +82,62 @@ python cs117_cross_hospital/evaluate.py \
 
 The evaluation saves the single-seed result to `cs117_cross_hospital/results/baseline.json`. The 0.894 CheXpert and 0.753 NIH scores reported here are **averages over three seeds** from `results/augmentation_summary.json`.
 
-_TODO — Noah: add fresh-clone setup, checkpoint Drive links and sizes, quick-run mode, and full experiment commands._
+### 4.1 Fresh-clone setup
+
+```bash
+git clone https://github.com/avanaaap/vision.git
+cd vision
+python3 -m venv cs117_cross_hospital/.venv
+source cs117_cross_hospital/.venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r cs117_cross_hospital/requirements.txt pytest
+```
+
+Download the dataset ZIPs from the [CS117 Project Google Drive folder](https://drive.google.com/drive/folders/1atPdeRmJQdg2HJ5TnYEfa0T8MrL2ZPQa) (Section 3), then extract the split CSVs and NIH images. CheXpert stays zipped.
+
+```bash
+python cs117_cross_hospital/prepare_data.py --downloads ~/Downloads --nih-images
+```
+
+This writes `cs117_cross_hospital/data/` (split CSVs plus `nih_images/adaptation/` and `nih_images/test/`). The folder is ignored by Git.
+
+### 4.2 Trained checkpoints
+
+The nine trained models (3 augmentation strengths × seeds 42, 43, 44) are on Google Drive, so the results can be re-scored without retraining.
+
+| Checkpoints | Link | Size |
+| --- | --- | ---: |
+| `baseline/seed_{42,43,44}/best.pt` | _TODO: Drive link_ | _TODO_ |
+| `mild/seed_{42,43,44}/best.pt` | _TODO: Drive link_ | _TODO_ |
+| `strong/seed_{42,43,44}/best.pt` | _TODO: Drive link_ | _TODO_ |
+
+Place them under `cs117_cross_hospital/checkpoints/augmentation/<level>/seed_<seed>/best.pt`, which is where `run_experiments.py` looks for them.
+
+### 4.3 Quick-run mode (no full training)
+
+1. Run the automated tests. They use small synthetic images, so no dataset download is needed. The 41 unit tests take under a minute; drop `-m "not slow"` to also run end-to-end runs of every script (about 2 minutes).
+
+```bash
+cd cs117_cross_hospital && python -m pytest -m "not slow" && cd ..
+```
+
+2. Score one downloaded checkpoint on NIH with AdaBN OFF and ON (no training):
+
+```bash
+python cs117_cross_hospital/evaluate.py \
+  --chexpert-zip /path/to/CheXpert-v1.0-small-001.zip \
+  --checkpoint cs117_cross_hospital/checkpoints/augmentation/strong/seed_42/best.pt \
+  --include-nih --adabn both \
+  --output results/quick_strong_seed42.json
+```
+
+3. Print every command the full experiment would run, without running anything:
+
+```bash
+python cs117_cross_hospital/run_experiments.py \
+  --chexpert-zip /path/to/CheXpert-v1.0-small-001.zip \
+  --results-dir results/runs --dry-run
+```
 
 ---
 
