@@ -38,3 +38,11 @@ This file describes the files our team added to its fork of `pytorch/vision`. Th
 - Wrote `README.md` Section 1 (project summary), contributed to Section 2 (code map), and documented the datasets, splits, download links, and file sizes in Section 3.
 - Created the implementation pipeline diagram for the project presentation.
 - Presentation & Video: Presented the project motivation, problem statement, datasets, baseline performance, and proposed methods.
+
+## Pavana Upadhyaya
+
+- Forked `pytorch/vision` and organized the initial `cs117_cross_hospital/` project files, including the baseline scripts, dependency list, README, and Git ignore rules.
+- Integrated an adapted version of David’s data loader into the fork and added `prepare_data.py` to set up the local split CSVs and NIH images.
+- Set up and ran the ImageNet-pretrained DenseNet-121 baseline. Trained on 20,000 CheXpert images, selected a checkpoint using the 2,000-image validation split, and evaluated it on the 3,000-image CheXpert internal test and 5,000-image NIH test splits.
+- Saved the initial measured baseline in `results/baseline.json` and documented the commands and data setup needed to reproduce it. This was a single-seed run; the final three-seed averages were compiled separately.
+- Created and presented the data and baseline slides for the project presentation. Created the corresponding slide and speaking script for the project video.
