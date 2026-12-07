@@ -10,6 +10,12 @@ Our project investigates how well a DenseNet-121 model trained on CheXpert gener
 | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `cs117_cross_hospital/dataset_loader.py`                    | Loads chest X-ray images, labels, and masks for uncertain or missing labels.                                                                                         |
 | `cs117_cross_hospital/prepare_data.py`                      | Extracts prepared split CSVs and NIH images from the downloaded dataset ZIPs.                                                                                        |
+| `cs117_cross_hospital/train.py`                             | Trains DenseNet-121 on CheXpert and keeps the best checkpoint by internal validation; `--aug-level` selects the augmentation strength. |
+| `cs117_cross_hospital/evaluate.py`                          | Computes per-label and macro-AUROC on CheXpert and NIH; `--adabn off/on/both` also scores NIH after AdaBN. |
+| `cs117_cross_hospital/augmentations.py`                     | Defines the `baseline`, `mild`, and `strong` training augmentations (brightness/contrast, blur, grayscale noise). |
+| `cs117_cross_hospital/adabn.py`                             | AdaBN: recomputes BatchNorm statistics on 1,000 unlabeled NIH images, with all learned weights frozen. |
+| `cs117_cross_hospital/audit_augmentations.py`               | Checks each augmentation strength on real CheXpert images (example grids and clipping statistics) before training. |
+| `cs117_cross_hospital/run_experiments.py`                   | Runs the 3 strengths × 3 seeds training runs, evaluates each with AdaBN OFF and ON, and writes the mean ± std summary. |
 | `cs117_cross_hospital/create_augmentation_summary_table.py` | Aggregates per-seed JSONs (`results/runs/*.json`) and `results/augmentation_summary.json` into the Table 1 multi-seed AUROC summary (`results/runs/figs/table1.md`). |
 | `cs117_cross_hospital/analyze_results.py`                   | Computes patient-level bootstrap 95% CIs and renders the three-case qualitative error X-ray panel (`results/runs/figs/errors.png`).                                  |
 | `cs117_cross_hospital/tests/`                               | Automated unit and end-to-end tests covering augmentations, AdaBN, and pipeline scripts.                                                                             |
